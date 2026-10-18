@@ -130,7 +130,7 @@ func send(cooldown: float = 0.0, ignoreCooldown: bool = true) -> void:
 	if (not dialogueTimer.is_stopped() or isTyping) and not ignoreCooldown:
 		print("THE EXPIE IS OVERSTIMULATED HE WON'T TALK")
 		return
-	if self.get_parent().isSleeping:
+	if self.get_parent().sleepHandler.sleeping:
 		print("sleeping")
 		return
 	if pool.size() > 0:

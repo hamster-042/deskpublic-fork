@@ -79,16 +79,15 @@ func calcmood(total: float):
 	#health
 	#hunger
 	var mas = self.get_parent()
-	if mas.ragdolled and not mas.isSleeping:
+	if mas.ragdolled and not mas.sleepHandler.sleeping:
 		if gbData.devMode:
 			print("dragged so substract")
 		total -= 2.25
-	if mas.isSleeping:
+	if mas.sleepHandler.sleeping:
 		total += 1.75
 	total -= clamp(((1.0 - (pet["hunger"] * 0.01)) * 1), 0.0, 1)
 	#trust
 	total -= clamp(((1.0 - (pet["tired"] * 0.01)) * 1), 0.0, 1)
-	print(str(clamp(((1.0 - (pet["tired"] * 0.01)) * 1), 0.0, 1)) + " 123123")
 	if pet["hunger"] >= 85.0:
 		total += 0.25
 	#clamp to user settings

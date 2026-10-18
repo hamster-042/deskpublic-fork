@@ -8,6 +8,7 @@
 		"health": 100.0,
 		"trust": 10.0,
 		"tired": 0.0,
+		"sleeping": false,
 		"item": "",
 		"firstime": 0.0,
 		"interactions": false,

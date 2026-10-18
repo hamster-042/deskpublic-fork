@@ -96,7 +96,7 @@ func clearObj(category: String = "object"):
 
 	for child in get_tree().current_scene.get_children():
 		if not exclude.has(child.name):
-			if category == str(child.get_meta("Category")) or category == str(child.get_meta("itemName")): ## this one is fucking me rn
+			if category == child.get_meta("Category") or category == child.get_meta("itemName"):
 				print(child)
 				if gbData.data["saw"].has(child.get_meta("itemName")): # check if deleting a pet
 					gbData.removePet(child.get_meta("itemName"))
@@ -158,21 +158,25 @@ func _ready():
 	# connect our signal to running initial commands
 	runInitialCommands.connect(_do_i_cmds)
 
-	# register commands
+	## register commands
+	# General
 	Console.create_command("log", _log, tr("CONSOLE_LOG_COMMAND_DESCRIPTION"))
 	Console.create_command("resizeConsole", resize, tr("CONSOLE_RESIZECONSOLE_COMMAND_DESCRIPTION"))
-	#dont use this it breaks alot of shit Console.create_command("reload", reload, "reload everything")
 	Console.create_command("setMonitor", setmonitor, tr("CONSOLE_SETMONITOR_COMMAND_DESCRIPTION"))
-	##Console.create_command("killExpie", killExpie, "Yeha")
-	#Console.create_command("setMood", _setmood, "debugging tool that doesnt work because i disabled mood stuff for this build")
-	Console.create_command("spawn", _additem, tr("CONSOLE_SPAWN_COMMAND_DESCRIPTION"))
-	Console.create_command("clearItems", clearObj, tr("CONSOLE_CLEARITEMS_COMMAND_DESCRIPTION"))
-	Console.create_command("spawnExpie", spawnExpie, tr("CONSOLE_SPAWNEXPIE_COMMAND_DESCRIPTION"))
-	#Console.create_command("openSkinFolder", openskinfold, "opens the skin folder")
 	Console.create_command("nukeData", nukesettings, tr("CONSOLE_NUKEDATA_COMMAND_DESCRIPTION"))
-	#Console.create_command("expieID", toggleExpieDebugIDs, "toggles debug IDs for expies")
-	#Console.create_command("deathLoop", deathLoop, "please dont crash")
-
+	
+	# Behaviour
+	Console.create_command("spawn", _additem, tr("CONSOLE_SPAWN_COMMAND_DESCRIPTION"))
+	Console.create_command("spawnExpie", spawnExpie, tr("CONSOLE_SPAWNEXPIE_COMMAND_DESCRIPTION"))
+	Console.create_command("clearItems", clearObj, tr("CONSOLE_CLEARITEMS_COMMAND_DESCRIPTION"))
+	#Console.create_command("killExpie", killExpie, "Yeha")
+	#Console.create_command("setMood", _setmood, "debugging tool that doesnt work because i disabled mood stuff for this build")
+	
+	# Depreciated
+	# Console.create_command("reload", reload, "reload everything") # dont use this it breaks alot of shit 
+	# Console.create_command("openSkinFolder", openskinfold, "opens the skin folder") # Can now be found in skin menu
+	# Console.create_command("expieID", toggleExpieDebugIDs, "toggles debug IDs for expies") # Non-functional precursor to stat watcher
+	# Console.create_command("deathLoop", deathLoop, "please dont crash") # Loop test or something??
 
 func _do_i_cmds():
 	if has_run_commands:

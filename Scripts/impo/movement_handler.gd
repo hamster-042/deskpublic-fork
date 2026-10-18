@@ -27,6 +27,7 @@ extends Node
 
 signal sigragdoll()
 
+var ID = "N/a" # Used for debugging
 var lookback = false
 var flip = false
 var backwards = false
@@ -60,6 +61,13 @@ func _ready() -> void:
 
 	#invertPoints(false, true)
 	pass
+
+func setID(petId):
+	# Simply tell this script what expie its dealing with.
+	# non-critical, allows for better multi-expie debugging.
+	ID = petId + " - "
+
+
 func _physics_process(delta: float) -> void:
 	jumpTimer -= delta
 
@@ -146,27 +154,27 @@ func initswithc(state: states):
 			self.get_parent().wander = true
 			animplay.speed_scale = 1
 			animplay.play("idleagain")
-			print("idle")
+			print(ID, "idle")
 			pass
 		states.jumping:
 			switch_hitbox(1)
 			self.get_parent().wander = true
 			animplay.speed_scale = 1
 			animplay.play("jump")
-			print("jump")
+			print(ID, "jump")
 		states.falling:
 			switch_hitbox(1)
 			self.get_parent().wander = true
-			print("Falling")
+			print(ID, "Falling")
 			animplay.speed_scale = 1
 			animplay.play("fall")
 		states.moving:
 			switch_hitbox(1)
 			self.get_parent().wander = true
-			print("moving")
+			print(ID, "moving")
 
 		states.resting:
-			print("resting")
+			print(ID, "resting")
 			self.get_parent().wander = false
 			var r = randi_range(1, 2)
 			var resttime = randi_range(120, 200)

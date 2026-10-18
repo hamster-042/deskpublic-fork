@@ -14,7 +14,7 @@ im putting this here as a reminder
 """
 
 
-#referebces for systems to be used by this script
+# set references to other scripts to be used by this script
 @onready var faceSys = $faceHandler
 @onready var moodSys = $moodHandler
 @onready var moveSys = $movementHandler
@@ -24,10 +24,12 @@ im putting this here as a reminder
 @onready var detectRange = $detRadius
 @onready var statUpd = $statWatcher
 
+# get global settings data
 @onready var settings = gbData.settings
-#settings for dialoguetimer
 
-##Timer used for keeping time since the last recent pet.
+# settings for dialoguetimer
+
+## Timer used for keeping time since the last recent pet.
 @onready var pet_timer: Timer = $petTimer
 
 @export var sleepParticle: CPUParticles2D
@@ -39,24 +41,19 @@ var pet_count := 0
 
 
 var beingDragged := false
-
 var ragdolled := false
-
-var launchflag := false
-
-
-var wander := true
+var launchflag := false # has the expie been flung?
+var wander := true # should the expie be wandering around? (not changed in this script, only read)
 
 
 # every spawned sawian will be assigned an id regardless of if they exist for like a few seconds or days on end.
-# this is how they are stored in SAVE.json
+# this is how they are stored in SAVE.json. Set to correct id in _ready()
 var petId := ""
 
 
-#status, stuff
+# status, stuff
 # used for emotions and others related
 var isTired := false
-var isSleeping := false
 var isHungry := false
 var isSad := false
 var shocked := false
@@ -95,15 +92,6 @@ func _ready() -> void:
 		petId = gbData.addPet(skinName)
 
 	get_parent().get_parent().set_meta("itemName", petId)
-	
-
-	#im very sorry that i had to comment this out i have no idea what its supposed to do and it was throwing an error
-	"""
-	# Set debug text to Node's ID:
-	$"../textParent/DebugText".text = "Test"
-	print(get_parent().get_parent().get_children().find(self))
-	connect("toggleDebugText", _on_debugToggle_signal)
-	"""
 
 	#setup For spawn
 	_initalSpawn()
@@ -126,6 +114,7 @@ func _initalSpawn() -> void:
 	hungerHandler.loadFromSave(petId)
 	sleepHandler.loadFromSave(petId)
 
+	moveSys.setID(petId) # tell moveSys which expie its dealing with so it can say it in console
 
 	tempRagdoll()
 	
@@ -146,7 +135,7 @@ func sleep():
 				moveSys.rigid.global_position = moveSys.rigidtorso.global_position
 				moveSys.rigid.linear_velocity = Vector2.ZERO
 				moveSys.rigid.freeze = false
-				isSleeping = false
+				sleepHandler.Wake()
 				moveSys.ragdoll(true)
 				ragdolled = false
 				break
@@ -165,13 +154,17 @@ func sleep():
 	pass
 
 func checker():
+	if sleepHandler.sleeping:
+		moveSys.rigidtorso.linear_velocity = Vector2(0, 0)
+		sleep()
+
 	while get_tree():
 		#this was calling each function like 90 times per check which is why everyting was very extreme!
 		#DONT DO THAT MISTAKE AGAIN!
 		hungerHandler.hungercheck()
 		var sleepN = sleepHandler.sleepCheck()
 		var moodN = moodSys.moodCheck(.5)
-		if not shocked and not isSleeping:
+		if not shocked and not sleepHandler.sleeping:
 			#sleep stuff
 			currentEmotion = emotionz.normal
 			if sleepN > 80.0 and not $yapHandler.isInteracting():
@@ -184,7 +177,7 @@ func checker():
 						dialogueSys.send()
 				isTired = true
 				currentEmotion = emotionz.tired
-				print("tired")
+				#print("tired")
 				
 
 				if sleepN > 94.5:
@@ -197,10 +190,10 @@ func checker():
 
 
 				if sleepN > 95.0:
-					isSleeping = true
+					sleepHandler.Sleep()
 
 					moveSys.rigidtorso.linear_velocity = Vector2(0, 0)
-					print("sleeping")
+					#print("sleeping")
 					sleep()
 			else:
 				isTired = false
@@ -330,7 +323,7 @@ func passivetalk() -> void:
 			print(diaTimerMinimum, "max")
 			print(diaTimerMaximum, "min")
 			await get_tree().create_timer(randf_range(float(diaTimerMinimum), float(diaTimerMaximum))).timeout
-			if not beingDragged and not isSleeping and not shocked and not $yapHandler.isInteracting():
+			if not beingDragged and not sleepHandler.sleeping and not shocked and not $yapHandler.isInteracting():
 				dialogueSys.pool = dialogueSys.data.Passive
 				match currentEmotion:
 					emotionz.normal:
@@ -390,7 +383,7 @@ func petLimb(limb: RigidBody2D):
 		AudioManager.play_random(AudioManager.expie_bark, 0.25, 0, 1, true, 0.5, 'exp_pet')
 	else:
 		AudioManager.play_random(AudioManager.expie_whine, 0.25, 0, 1, true, 1, 'exp_pet')
-	if isSleeping:
+	if sleepHandler.sleeping:
 		return
 
 	if moodSys.mood < -40.0:

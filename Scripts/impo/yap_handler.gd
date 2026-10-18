@@ -75,7 +75,7 @@ func _idletick():
 		_startCall(cand)
 
 func _isAvailable(behavior) -> bool:
-	return not behavior.isSleeping and not behavior.shocked and not behavior.beingDragged and not behavior.ragdolled
+	return not behavior.sleepHandler.sleeping and not behavior.shocked and not behavior.beingDragged and not behavior.ragdolled
 
 func _findCandidate():
 	var b = get_parent()
