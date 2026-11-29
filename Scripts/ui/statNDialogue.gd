@@ -12,7 +12,6 @@ func _process(delta: float) -> void:
 	if parent:
 		global_position = lerp(global_position, parent.global_position, .5)
 
-	print(position)
 	pass
 
 

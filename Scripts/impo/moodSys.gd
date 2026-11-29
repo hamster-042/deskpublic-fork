@@ -13,6 +13,9 @@ var mood: float = 20.0
 var trust: float = 10.0
 
 
+
+var verySad: float = -80
+
 var petId: String = ""
 
 @onready

@@ -224,7 +224,7 @@ func initswithc(state: states):
 			self.get_parent().wander = false
 			var r = randi_range(1, 2)
 			var resttime = randi_range(120, 200)
-			animplay.play("sit" if r == 1 else "laydown")
+			animplay.play("sit" if r == 1 else "sit")
 
 			switch_hitbox(2 if r == 1 else 3)
 			await get_tree().create_timer(resttime).timeout
@@ -454,7 +454,7 @@ func _stepUp() -> void:
 	var stepH: float = bottom - float(top["position"].y)
 	if stepH < 2.0 or stepH > maxStep:
 		return
-	var move := Vector2(dir * maxf(0.0, (hp.x - center.x) * dir - halfW), -(stepH + 2.0))
+	var move := Vector2(dir * maxf(0.0, (hp.x - center.x) * dir - halfW), - (stepH + 2.0))
 	rigid.global_position += move
 	visualOffset -= move # the picture stays where it was and catches up (LiveBody)
 	rigid.linear_velocity.x = _lastVel.x

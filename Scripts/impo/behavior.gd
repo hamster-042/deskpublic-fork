@@ -52,6 +52,8 @@ var launchflag := false
 
 var wander := true
 
+var bored: bool = false
+
 # every spawned sawian will be assigned an id regardless of if they exist for like a few seconds or days on end.
 
 # this is how they are stored in SAVE.json
@@ -464,7 +466,7 @@ func passivetalk() -> void:
 func wandering() -> void:
 	while get_tree():
 		if wander:
-			var restChance = randi_range(1, 22)
+			var restChance = randi_range(1, 2)
 			await get_tree().create_timer(1).timeout
 			if restChance == 1: moveSys.initswithc(moveSys.states.resting)
 

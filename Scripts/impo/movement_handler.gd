@@ -10,6 +10,13 @@ extends Node
 @export var headIkControl: SoupLookAt
 
 
+"""
+You are absolutely correct! We are about to shit 💩💩💩💩 ourselves!
+
+Let' s vibe to the moon  🌚🌚🌚🌚🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀
+
+"""
+
 #collisions via stat
 @export var normal: CollisionShape2D
 @export var sitting: CollisionShape2D
@@ -30,6 +37,8 @@ signal sigragdoll()
 #debugging
 var isControlled = false
 
+
+var uninterestedTime: float = 0.0
 var lookback = false
 var flip = false
 var backwards = false
@@ -47,12 +56,7 @@ var jumpPower: float = -600.0
 @export var jumpCoolDown: float = 4.0
 var jumpTimer: float = 0.0
 
-## Smooth movement (inspired by Casualties: Unknown).
-## The pet speeds up and slows down smoothly: its velocity is changed a bit every physics step
-## instead of pushing it with a force (with the force the speed was jerky - it jumped up to ~560 px/s
-## with a 240 limit and averaged ~390). Jumps are 1.5x higher and still work for a moment after
-## walking off an edge ("coyote time"). Walking speed and jump height grow with the pet size.
-## Set smoothMovement to false to get the old movement back.
+
 @export var smoothMovement: bool = true
 const WALK_MULT := 1.6 # 240 * 1.6 = 384 px/s - about the average pace of the force-based walk (~390)
 const ACCEL := 2600.0 # px/s^2 on the ground: ~90 % of the walking speed in ~0.2 s
@@ -145,6 +149,8 @@ func _physics_process(delta: float) -> void:
 
 #make them look at any object with a priority over 4
 
+
+#this is highkey pissing me off
 func headIKf():
 	var behavior = get_parent()
 	var yap = behavior.get_node_or_null("yapHandler")
@@ -152,11 +158,12 @@ func headIKf():
 		return
 	var dectNode = behavior.detectRange
 	var mousePriority = dectNode.mousePriority
+
 	var facing: float = -1.0 if flip else 1.0
 
-	
-	var targetPos: Vector2 = headIk.get_global_mouse_position()
 
+	var targetPos: Vector2 = headIk.get_global_mouse_position()
+	var currTarget: Node = null
 	var mostInterest: float = mousePriority
 
 	if behavior.attention != null:
@@ -168,29 +175,38 @@ func headIKf():
 		var inRadius = dectNode.inRadius
 		for obj in inRadius.keys():
 			var data = inRadius[obj]
+
 			if data.has("interest") and data["interest"] > mostInterest:
 				mostInterest = data["interest"]
 				targetPos = obj.global_position
+				currTarget = obj
+
 		for expie in dectNode.expiesInRadius.keys():
 			var data = dectNode.expiesInRadius[expie]
 			if data["interest"] > mostInterest:
 				mostInterest = data["interest"]
 				targetPos = expie.global_position
 
+				currTarget = expie
+
 	var dirx: float = sign(targetPos.x - rigidtorso.global_position.x)
 	var mouse_pos: Vector2 = targetPos
 	var dist: float = rigidtorso.global_position.distance_to(targetPos)
 
 	if dist <= 300.0:
+		uninterestedTime = 0.0
+		
 		lookback = dirx != facing
 		if dirx != facing:
 			mouse_pos.x = rigidtorso.global_position.x - (mouse_pos.x - rigidtorso.global_position.x)
 			mouse_pos.y = (rigidtorso.global_position.y - 300) - (mouse_pos.y - rigidtorso.global_position.y)
 
-		headIk.global_position = headIk.global_position.lerp(mouse_pos, .05)
+		headIk.global_position = headIk.global_position.lerp(mouse_pos, .025)
 	else:
 		lookback = false
-		headIk.global_position = headIk.global_position.lerp(defheadnose.global_position, .05)
+		headIk.global_position = headIk.global_position.lerp(defheadnose.global_position, .025)
+		if currstate == states.resting:
+			uninterestedTime += get_process_delta_time()
 
 
 #initial switch state 
@@ -203,40 +219,80 @@ func initswithc(state: states):
 			self.get_parent().wander = true
 			animplay.speed_scale = 1
 			animplay.play("idleagain")
-			print("idle")
+		#	print("idle")
 			pass
 		states.jumping:
 			switch_hitbox(1)
 			self.get_parent().wander = true
 			animplay.speed_scale = 1
 			animplay.play("jump")
-			print("jump")
+		#	print("jump")
 		states.falling:
 			switch_hitbox(1)
 			self.get_parent().wander = true
-			print("Falling")
+		#	print("Falling")
 			animplay.speed_scale = 1
 			animplay.play("fall")
 		states.moving:
 			switch_hitbox(1)
 			self.get_parent().wander = true
-			print("moving")
+			#print("moving")
 
 		states.resting:
-			print("resting")
+			#yeah so i gotta rewrite this fuck my life fuck casualties unknown i cant wait to add health systems so i can kill these fucks
+			#print("resting")
+			if get_parent().moodSys.mood < get_parent().moodSys.verySad:
+				return
 			self.get_parent().wander = false
-			var r = randi_range(1, 2)
+			
+			
+			randomRest()
 			var resttime = randi_range(120, 200)
-			animplay.play("sit" if r == 1 else "laydown")
 
-			switch_hitbox(2 if r == 1 else 3)
-			await get_tree().create_timer(resttime).timeout
+			for i in range(resttime, 0, -1):
+				await get_tree().create_timer(1).timeout
+				get_parent().bored = checkIfBored()
+				print(uninterestedTime)
+				print(get_parent().bored)
+
+				pass
+			pass
 			initswithc(states.idle)
 			self.get_parent().wander = true
 
 
 	pass
 
+
+func randomRest() -> void:
+	var sitAnims: int = 2
+	var layDownAnims: int = 2
+
+	
+	var anima: String
+
+	#and i forgot how it works here aswell
+
+	var wutAnim = randi_range(1, 2)
+
+	anima = ("sit" if wutAnim == 1 else "laydown")
+	
+	if anima == "sit":
+		anima = anima + str(randi_range(1, sitAnims))
+		switch_hitbox(2)
+	elif anima == "laydown":
+		anima = anima + str(randi_range(1, layDownAnims))
+		switch_hitbox(3)
+
+
+	animplay.play(anima)
+
+	await get_tree().process_frame
+	print(anima, " -> ", animplay.current_animation, " playing: ", animplay.is_playing())
+
+
+func checkIfBored() -> bool:
+	return uninterestedTime > 30.0
 
 func switch_hitbox(state: int):
 	normal.disabled = (state != 1)
@@ -251,7 +307,7 @@ func phystate(_delta: float):
 
 			pass
 		states.moving:
-			var tempmax = maxspeed
+			var tempmax = maxspeed * 2
 			#apply movement based on direction
 			if backwards:
 				tempmax = (tempmax / 2) + 40

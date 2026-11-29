@@ -29,6 +29,7 @@ var heads = {
 	"disfigured": "experimentHeadDisfigured2.png",
 }
 
+
 func _ready() -> void:
 	setEmotion("normal")
 	blinkLoop()
@@ -42,7 +43,7 @@ func setEmotion(emotion: String):
 		return
 
 	currentEmotion = emotion
-	setEyeTexture(eyes[emotion]["open"])
+	updateEyes() 
 
 
 func setHeadTexture(texture_name: String):
@@ -89,15 +90,27 @@ func talkLoop():
 func eyedir():
 	while get_tree():
 		await get_tree().create_timer(.2).timeout
-		if !blinking:
-			if backtoggle.lookback:
-					setEyeTexture(eyes[currentEmotion]["back"])
-			else:
-					setEyeTexture(eyes[currentEmotion]["open"])
+		updateEyes()
+
+
+## The place that decides which eye texture to show.
+func updateEyes() -> void:
+	if blinking:
+		return
+
+	var texture
+	if get_parent().bored:
+		texture = eyes[currentEmotion]["closed"]
+	elif backtoggle.lookback:
+		texture = eyes[currentEmotion]["back"]
+	else:
+		texture = eyes[currentEmotion]["open"]
+
+	setEyeTexture(texture)
 
 
 func blink():
-	if blinking:
+	if blinking or get_parent().bored:
 		return
 
 	blinking = true
@@ -105,17 +118,13 @@ func blink():
 	setEyeTexture(eyes[currentEmotion]["closed"])
 	await get_tree().create_timer(0.15).timeout
 
-	if backtoggle.lookback:
-		setEyeTexture(eyes[currentEmotion]["back"])
-	else:
-		setEyeTexture(eyes[currentEmotion]["open"])
-
 	blinking = false
+	updateEyes()
 
 
 func blinkLoop():
 	while true:
 		await get_tree().create_timer(randf_range(2.0, 4.0)).timeout
-
-		if !talking:
-			blink()
+		#?????????????????
+		#if !talking:
+		blink()
