@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwsjimvd26x58"
-path="res://.godot/imported/thighMiddle.png-896f8a3445bc9fc627eaf2933c61a462.ctex"
+uid="uid://bgn2jnn4wqsut"
+path="res://.godot/imported/abdomenMiddle.png-864ba80960ca1209cb8ce2706c0ed36d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/lttle expie/thighMiddle.png"
-dest_files=["res://.godot/imported/thighMiddle.png-896f8a3445bc9fc627eaf2933c61a462.ctex"]
+source_file="res://assets/healthBodies/abdomenMiddle.png"
+dest_files=["res://.godot/imported/abdomenMiddle.png-864ba80960ca1209cb8ce2706c0ed36d.ctex"]
 
 [params]
 

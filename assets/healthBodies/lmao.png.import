@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bgn2jnn4wqsut"
-path="res://.godot/imported/abdomenMiddle.png-a408beec5670ee127980a36f4bc60252.ctex"
+uid="uid://2ewisvu6olsx"
+path="res://.godot/imported/lmao.png-d5bc03e72c1f4a5b9e95e82193132e08.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/lttle expie/abdomenMiddle.png"
-dest_files=["res://.godot/imported/abdomenMiddle.png-a408beec5670ee127980a36f4bc60252.ctex"]
+source_file="res://assets/healthBodies/lmao.png"
+dest_files=["res://.godot/imported/lmao.png-d5bc03e72c1f4a5b9e95e82193132e08.ctex"]
 
 [params]
 

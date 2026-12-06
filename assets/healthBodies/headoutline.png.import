@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0kjcdlqsmx4g"
-path="res://.godot/imported/forearmMiddle.png-feb1411b023f22d66547668da48ce5d1.ctex"
+uid="uid://pm0hfo3wqc7d"
+path="res://.godot/imported/headoutline.png-84a1799c378a21cb79e1c4df74e93efb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/lttle expie/forearmMiddle.png"
-dest_files=["res://.godot/imported/forearmMiddle.png-feb1411b023f22d66547668da48ce5d1.ctex"]
+source_file="res://assets/healthBodies/headoutline.png"
+dest_files=["res://.godot/imported/headoutline.png-84a1799c378a21cb79e1c4df74e93efb.ctex"]
 
 [params]
 

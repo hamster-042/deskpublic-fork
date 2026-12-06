@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3y0xull1ak3f"
-path="res://.godot/imported/forearmOutline.png-a3e9c34f69d295855ddd4e51e9130b88.ctex"
+uid="uid://pldpp7fmgwpn"
+path="res://.godot/imported/thoraxOutline.png-a66330fac8a6877b64497f907b5726ef.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/lttle expie/forearmOutline.png"
-dest_files=["res://.godot/imported/forearmOutline.png-a3e9c34f69d295855ddd4e51e9130b88.ctex"]
+source_file="res://assets/healthBodies/thoraxOutline.png"
+dest_files=["res://.godot/imported/thoraxOutline.png-a66330fac8a6877b64497f907b5726ef.ctex"]
 
 [params]
 

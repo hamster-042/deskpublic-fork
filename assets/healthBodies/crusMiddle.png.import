@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqmk7sk2htnsu"
-path="res://.godot/imported/milkheadouter.png-12fea23a881d6256db3babcd6c3d2977.ctex"
+uid="uid://gxmn2at7iq2s"
+path="res://.godot/imported/crusMiddle.png-b3f5de30b657fb9527ff201c7f360f6c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/lttle expie/milkheadouter.png"
-dest_files=["res://.godot/imported/milkheadouter.png-12fea23a881d6256db3babcd6c3d2977.ctex"]
+source_file="res://assets/healthBodies/crusMiddle.png"
+dest_files=["res://.godot/imported/crusMiddle.png-b3f5de30b657fb9527ff201c7f360f6c.ctex"]
 
 [params]
 

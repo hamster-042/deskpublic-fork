@@ -69,7 +69,6 @@ texture_margin_bottom = 8.0
 
 [resource]
 default_font = ExtResource("3_mrn1o")
-default_font_size = 20
 Button/styles/disabled = SubResource("StyleBoxEmpty_sq06t")
 Button/styles/focus = SubResource("StyleBoxEmpty_363m2")
 Button/styles/hover = SubResource("StyleBoxTexture_08bun")

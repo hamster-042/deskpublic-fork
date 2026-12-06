@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://rcsjiwhgpgim"
-path="res://.godot/imported/crusOutline.png-0fed36249598e5e3bd980da4adf1aec9.ctex"
+uid="uid://dso62i7w5mybs"
+path="res://.godot/imported/handMiddle.png-f928ebfad0e612dd14ccdd69fa9bc68c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/lttle expie/crusOutline.png"
-dest_files=["res://.godot/imported/crusOutline.png-0fed36249598e5e3bd980da4adf1aec9.ctex"]
+source_file="res://assets/healthBodies/handMiddle.png"
+dest_files=["res://.godot/imported/handMiddle.png-f928ebfad0e612dd14ccdd69fa9bc68c.ctex"]
 
 [params]
 

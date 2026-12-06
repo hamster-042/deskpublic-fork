@@ -107,6 +107,8 @@ var petO15Flag = false
 
 var tick: float = 5.0
 
+# statnuode
+var uiNode: Node
 # table for every emotion avaibalekl to them
 
 enum emotionz {
@@ -144,6 +146,11 @@ func _ready() -> void:
 	#setup For spawn
 
 	_initalSpawn()
+
+func deleteExpie() -> void:
+
+	
+	pass
 
 func _initalSpawn() -> void:
 	#teag you can like guess what this does

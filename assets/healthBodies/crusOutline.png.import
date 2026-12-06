@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d4jsbr6pak4n5"
-path="res://.godot/imported/abdomenOutline.png-39f48c82981d1396051f702c1403f527.ctex"
+uid="uid://rcsjiwhgpgim"
+path="res://.godot/imported/crusOutline.png-14db1aec8979b8d36a489a135a97619d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/lttle expie/abdomenOutline.png"
-dest_files=["res://.godot/imported/abdomenOutline.png-39f48c82981d1396051f702c1403f527.ctex"]
+source_file="res://assets/healthBodies/crusOutline.png"
+dest_files=["res://.godot/imported/crusOutline.png-14db1aec8979b8d36a489a135a97619d.ctex"]
 
 [params]
 

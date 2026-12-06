@@ -11,8 +11,8 @@ func _ready() -> void:
 	upd(stat)
 
 func upd(stats: Dictionary) -> void:
-	var ilist = window.get_node("ItemList")
-	var textTemplate = window.get_node("ItemList/stat")
+	var ilist = window.statList
+	var textTemplate = window.statTextNode
 
 	for child in ilist.get_children():
 		if child != textTemplate:
@@ -30,10 +30,9 @@ func upd(stats: Dictionary) -> void:
 		ilist.add_child(new_stat)
 		
 
-
-func _get_translation(key : String) -> String:
+func _get_translation(key: String) -> String:
 	match key:
-		"mood": 
+		"mood":
 			return tr("STATS_MOOD_TEXT")
 		"hunger":
 			return tr("STATS_HUNGER_TEXT")
@@ -41,7 +40,7 @@ func _get_translation(key : String) -> String:
 			return tr("STATS_SLEEP_TEXT")
 		"friendliness":
 			return tr("STATS_FRIENDLINESS_TEXT")
-		_ : 
+		_:
 			return key
 
 

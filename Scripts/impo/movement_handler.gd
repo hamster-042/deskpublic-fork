@@ -101,7 +101,7 @@ var currstate = states.idle
 
 
 func _ready() -> void:
-	animplay.play("idleagain")
+	animplay.play_eased("idleagain")
 	call_deferred("_attachLiveBody")
 
 	#invertPoints(false, true)
@@ -181,13 +181,6 @@ func headIKf():
 				targetPos = obj.global_position
 				currTarget = obj
 
-		for expie in dectNode.expiesInRadius.keys():
-			var data = dectNode.expiesInRadius[expie]
-			if data["interest"] > mostInterest:
-				mostInterest = data["interest"]
-				targetPos = expie.global_position
-
-				currTarget = expie
 
 	var dirx: float = sign(targetPos.x - rigidtorso.global_position.x)
 	var mouse_pos: Vector2 = targetPos
@@ -218,21 +211,23 @@ func initswithc(state: states):
 			switch_hitbox(1)
 			self.get_parent().wander = true
 			animplay.speed_scale = 1
-			animplay.play("idleagain")
+
+			self.get_parent().bored = false
+			animplay.play_eased("idleagain")
 		#	print("idle")
 			pass
 		states.jumping:
 			switch_hitbox(1)
 			self.get_parent().wander = true
 			animplay.speed_scale = 1
-			animplay.play("jump")
+			animplay.play_eased("jump")
 		#	print("jump")
 		states.falling:
 			switch_hitbox(1)
 			self.get_parent().wander = true
 		#	print("Falling")
 			animplay.speed_scale = 1
-			animplay.play("fall")
+			animplay.play_eased("fall")
 		states.moving:
 			switch_hitbox(1)
 			self.get_parent().wander = true
@@ -247,13 +242,13 @@ func initswithc(state: states):
 			
 			
 			randomRest()
-			var resttime = randi_range(120, 200)
+			var resttime = randi_range(120, 300)
 
 			for i in range(resttime, 0, -1):
 				await get_tree().create_timer(1).timeout
 				get_parent().bored = checkIfBored()
 				print(uninterestedTime)
-				print(get_parent().bored)
+				#print(get_parent().bored)
 
 				pass
 			pass
@@ -285,7 +280,7 @@ func randomRest() -> void:
 		switch_hitbox(3)
 
 
-	animplay.play(anima)
+	animplay.play_eased(anima)
 
 	await get_tree().process_frame
 	print(anima, " -> ", animplay.current_animation, " playing: ", animplay.is_playing())
@@ -325,7 +320,7 @@ func phystate(_delta: float):
 			var target_anim = "moveB" if backwards else "moveF"
 
 			if animplay.current_animation != target_anim:
-				animplay.play(target_anim)
+				animplay.play_eased(target_anim)
 
 			animplay.speed_scale = (normlized / 2) + .1
 			if _smooth():
@@ -573,7 +568,7 @@ func ragdoll(val: bool):
 			initswithc(states.idle)
 			switch_hitbox(1)
 			rigid.global_position = _getupPosition(torso_position)
-			animplay.play("idleagain")
+			animplay.play_eased("idleagain")
 			animplay.advance(0.0)
 			getupBlend.begin(from_pose, blend_remotes)
 		else:

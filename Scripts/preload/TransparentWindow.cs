@@ -11,18 +11,33 @@ using System.Runtime.InteropServices;
 public partial class TransparentWindow : Node // Autoloaded
 { // Autoloaded
 
+	[DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")]
+	private static extern IntPtr GetWindowLongPtr(IntPtr hWnd, int nIndex);
+
+	[DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")]
+	private static extern IntPtr SetWindowLongPtr(IntPtr hWnd, int nIndex, IntPtr dwNewLong);
+
 	// SetWindowLong() modifies a specific flag value associated with a window.
 	// We pass the window handle, the index of the property, and the flags the property will have
 	[DllImport("user32.dll")]
 	private static extern int SetWindowLong(IntPtr hWnd, int nIndex, uint dwNewLong);
-
+	private static extern short GetAsyncKeyState(int vKey);
 	// This is the index of the property we want to modify
-	private const int GwlExStyle = -20;
 
+
+
+	private const int GwlExStyle = -20;
+	public bool isClicking = false;
 	// The flags we want to set
+
+	private const uint SWP_NOSIZE = 0x0001;
+	private const uint SWP_NOMOVE = 0x0002;
+	private const uint SWP_NOACTIVATE = 0x0010;
+	private const uint SWP_SHOWWINDOW = 0x0040;
+	private static readonly IntPtr HWND_TOPMOST = new IntPtr(-1);
 	private const int WsExLayered = 0x80000;      // Makes the window "layered"
 	private const int WsExTransparent = 0x20;     // Makes the window "clickable through"
-
+	private double _topTimer = 0;
 	[StructLayout(LayoutKind.Sequential)]
 	private struct XRectangle
 	{
@@ -73,6 +88,9 @@ public partial class TransparentWindow : Node // Autoloaded
 	private readonly Dictionary<long, Rect2I> _inputRects = new();
 	private bool _inputRectsDirty;
 
+	[DllImport("user32.dll", SetLastError = true)]
+	private static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter,
+			int X, int Y, int cx, int cy, uint uFlags);
 	public override void _Ready()
 	{
 		_isWindows = OperatingSystem.IsWindows();
@@ -96,7 +114,7 @@ public partial class TransparentWindow : Node // Autoloaded
 			GD.PushWarning(
 				"DeskSaw: Failed to get 'gbData' from root scene.",
 				"Updating framerate limits won't be possible this session.",
-                "Make sure pointers are up-to-date."
+				"Make sure pointers are up-to-date."
 			);
 			return;
 		}
@@ -129,8 +147,37 @@ public partial class TransparentWindow : Node // Autoloaded
 		Engine.MaxFps = _maxFPSIdle;
 	}
 
+
+
+	private void ForceTopmost()
+	{
+		try
+		{
+			SetWindowPos(_hWnd, HWND_TOPMOST, 0, 0, 0, 0,
+				SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+		}
+		catch (Exception e)
+		{
+			GD.PrintErr("ForceTopmost FAILED: ", e.GetType().Name, ": ", e.Message);
+		}
+	}
+
 	public override void _Process(double _delta)
 	{
+		if (_isWindows)
+		{
+			if (_lastClickthroughState)
+			{
+
+				_topTimer += _delta;
+				if (_topTimer >= 0.25)
+				{
+					_topTimer = 0;
+					ForceTopmost();
+				}
+			}
+		}
+
 		if (UsesInputRegions() && _inputRectsDirty)
 		{
 			ApplyX11InputRegion();
@@ -348,17 +395,17 @@ public partial class TransparentWindow : Node // Autoloaded
 		// on windows, update window flags
 		if (_isWindows)
 		{
-		uint newLong = clickthrough ? (uint)WsExLayered | WsExTransparent : WsExLayered;
-		_ = SetWindowLong(_hWnd, GwlExStyle, newLong);
+			uint newLong = clickthrough ? (uint)WsExLayered | WsExTransparent : WsExLayered;
+			_ = SetWindowLong(_hWnd, GwlExStyle, newLong);
 		}
 		// on linux while not using inputregions, set window passthrough
 		else if (!UsesInputRegions())
 		{
-		GetWindow().MousePassthrough = clickthrough;
+			GetWindow().MousePassthrough = clickthrough;
 		}
 		Engine.MaxFps = clickthrough ? _maxFPSIdle : _maxFPSInteract;
 	}
-	
+
 	/* What is a layered window? 
 	 * In the Windows API, a layered window is a special type of window that offers several
 	 * advantages over standard windows:

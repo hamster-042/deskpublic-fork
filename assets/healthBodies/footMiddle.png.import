@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gxmn2at7iq2s"
-path="res://.godot/imported/crusMiddle.png-37f3658f41e69c35d915709366e8dbeb.ctex"
+uid="uid://c4dasg3k1s17o"
+path="res://.godot/imported/footMiddle.png-14e7379fe26f6464f0d3bfaaf280e27e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/lttle expie/crusMiddle.png"
-dest_files=["res://.godot/imported/crusMiddle.png-37f3658f41e69c35d915709366e8dbeb.ctex"]
+source_file="res://assets/healthBodies/footMiddle.png"
+dest_files=["res://.godot/imported/footMiddle.png-14e7379fe26f6464f0d3bfaaf280e27e.ctex"]
 
 [params]
 

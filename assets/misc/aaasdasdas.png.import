@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dowy55f17gsjt"
-path="res://.godot/imported/headMiddleDune.png-d8a64891bba81b2384bcc2cc5310b93a.ctex"
+uid="uid://d3ycq64g05ti6"
+path="res://.godot/imported/aaasdasdas.png-72d6598457aac2234394a01f39f37aee.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/lttle expie/headMiddleDune.png"
-dest_files=["res://.godot/imported/headMiddleDune.png-d8a64891bba81b2384bcc2cc5310b93a.ctex"]
+source_file="res://assets/misc/aaasdasdas.png"
+dest_files=["res://.godot/imported/aaasdasdas.png-72d6598457aac2234394a01f39f37aee.ctex"]
 
 [params]
 

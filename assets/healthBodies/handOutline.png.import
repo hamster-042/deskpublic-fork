@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fgv1ae8xqiql"
-path="res://.godot/imported/headOuterDune.png-2d25c57af02f4c6df6ca9ce3bf370e67.ctex"
+uid="uid://3d5chewnvdx5"
+path="res://.godot/imported/handOutline.png-e1fd9308dbbb8935d1c5c658d244fc4e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/lttle expie/headOuterDune.png"
-dest_files=["res://.godot/imported/headOuterDune.png-2d25c57af02f4c6df6ca9ce3bf370e67.ctex"]
+source_file="res://assets/healthBodies/handOutline.png"
+dest_files=["res://.godot/imported/handOutline.png-e1fd9308dbbb8935d1c5c658d244fc4e.ctex"]
 
 [params]
 

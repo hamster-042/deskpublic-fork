@@ -88,7 +88,6 @@ func spawnExpie(petId: String = ""):
 
 
 func _additem(item: String = "containercrate"):
-	# add crate only for now
 	var path = "res://scenes/objects/" + item + ".tscn"
 	if !ResourceLoader.exists(path):
 		Console.error("No such object '" + item + "'")
@@ -117,7 +116,9 @@ func clearObj(category: String = "object"):
 				print(child)
 				if gbData.data["saw"].has(child.get_meta("itemName")): # check if deleting a pet
 					gbData.removePet(child.get_meta("itemName"))
-				await get_tree().create_timer(.005).timeout
+
+
+				#await get_tree().create_timer(.005).timeout
 				child.queue_free()
 
 
@@ -174,7 +175,7 @@ func deathLoop():
 func _ready():
 	# connect our signal to running initial commands
 	runInitialCommands.connect(_do_i_cmds)
-
+	#OOOOOOOOOOOOOHHHHH
 	# register commands
 	Console.create_command("log", _log, tr("CONSOLE_LOG_COMMAND_DESCRIPTION"))
 	Console.create_command("resizeConsole", resize, tr("CONSOLE_RESIZECONSOLE_COMMAND_DESCRIPTION"))

@@ -1,39 +1,95 @@
 [gd_scene format=3 uid="uid://c5tuv3hsjyl02"]
 
-[ext_resource type="Theme" uid="uid://bl462l5byyohh" path="res://assets/themes/ConsoleTheme.tres" id="1_yx70c"]
+[ext_resource type="Theme" uid="uid://dknpyc8k8uut1" path="res://assets/themes/ui/CasWindowTheme.tres" id="1_nk72a"]
+[ext_resource type="Theme" uid="uid://cle2qxvhrms2" path="res://assets/themes/ui/CasMenuTheme.tres" id="2_3i00r"]
+[ext_resource type="Script" uid="uid://b8ngqje4o7pey" path="res://Scripts/ui/thereislikenoreasonthisshouldbetouchedbutdoasyouplease.gd" id="2_4ojl6"]
+[ext_resource type="PackedScene" uid="uid://bdogmtcku0gfl" path="res://scenes/ui/body.tscn" id="4_nk72a"]
 
-[node name="StatMenu" type="Control" unique_id=101072280]
-layout_mode = 3
-anchors_preset = 0
-offset_left = -16.0
-offset_top = -104.0
-offset_right = 16.0
-offset_bottom = -48.0
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3i00r"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.37254903, 0.37254903, 0.37254903, 1)
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=842929755]
+[node name="StatMenu" type="Panel" unique_id=1911991042 node_paths=PackedStringArray("statTextNode", "statList")]
+offset_left = -97.0
+offset_top = -171.0
+offset_right = 177.0
+offset_bottom = -9.0
+pivot_offset = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme = ExtResource("1_nk72a")
+script = ExtResource("2_4ojl6")
+statTextNode = NodePath("HBoxContainer/stats/stats/ViewportPanel/ItemList/stat")
+statList = NodePath("HBoxContainer/stats/stats/ViewportPanel/ItemList")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=168316988]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.78039217)
-
-[node name="ItemList" type="VBoxContainer" parent="." unique_id=1894071501]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+theme = ExtResource("2_3i00r")
+theme_override_constants/separation = -32
 alignment = 1
 
-[node name="stat" type="RichTextLabel" parent="ItemList" unique_id=600548670]
+[node name="stats" type="Panel" parent="HBoxContainer" unique_id=1223366335]
 layout_mode = 2
-theme = ExtResource("1_yx70c")
-theme_override_font_sizes/normal_font_size = 4
+
+[node name="stats" type="MarginContainer" parent="HBoxContainer/stats" unique_id=52270439]
+layout_mode = 0
+offset_left = -56.0
+offset_right = -32.0
+offset_bottom = 162.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_3i00r")
+theme_override_constants/margin_left = -88
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 13
+
+[node name="ViewportPanel" type="Panel" parent="HBoxContainer/stats/stats" unique_id=1702723198]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3i00r")
+
+[node name="ItemList" type="VBoxContainer" parent="HBoxContainer/stats/stats/ViewportPanel" unique_id=1894071501]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 120.0
+offset_bottom = 139.0
+alignment = 1
+
+[node name="stat" type="RichTextLabel" parent="HBoxContainer/stats/stats/ViewportPanel/ItemList" unique_id=600548670]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
 text = "Nickname"
 fit_content = true
 scroll_active = false
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="bodies" type="Panel" parent="HBoxContainer" unique_id=1481128711]
+layout_mode = 2
+
+[node name="bodies" type="MarginContainer" parent="HBoxContainer/bodies" unique_id=282025092]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+offset_transform_enabled = true
+theme = ExtResource("2_3i00r")
+theme_override_constants/margin_left = -88
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = -27
+theme_override_constants/margin_bottom = 52
+metadata/_edit_use_anchors_ = true
+
+[node name="Node2D" parent="HBoxContainer/bodies/bodies" unique_id=164993536 instance=ExtResource("4_nk72a")]
+position = Vector2(72, 100)
+scale = Vector2(0.627, 0.627)

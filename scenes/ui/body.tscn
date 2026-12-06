@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://bdogmtcku0gfl"]
+
+[ext_resource type="Texture2D" uid="uid://d4jsbr6pak4n5" path="res://assets/healthBodies/abdomenOutline.png" id="1_ta7xt"]
+[ext_resource type="Texture2D" uid="uid://dvqa7wm65ye62" path="res://assets/healthBodies/armOutline.png" id="2_qhtiu"]
+[ext_resource type="Texture2D" uid="uid://pm0hfo3wqc7d" path="res://assets/healthBodies/headoutline.png" id="3_ks46l"]
+[ext_resource type="Texture2D" uid="uid://pldpp7fmgwpn" path="res://assets/healthBodies/thoraxOutline.png" id="4_ckmet"]
+[ext_resource type="Texture2D" uid="uid://b84kajtv81avc" path="res://assets/healthBodies/ref.png" id="5_awb1p"]
+[ext_resource type="Texture2D" uid="uid://d3y0xull1ak3f" path="res://assets/healthBodies/forearmOutline.png" id="6_qhtiu"]
+[ext_resource type="Texture2D" uid="uid://3d5chewnvdx5" path="res://assets/healthBodies/handOutline.png" id="7_bu1l1"]
+[ext_resource type="Texture2D" uid="uid://cqdvn2sfq7xx8" path="res://assets/healthBodies/thighOutline.png" id="8_kpf6i"]
+[ext_resource type="Texture2D" uid="uid://rcsjiwhgpgim" path="res://assets/healthBodies/crusOutline.png" id="9_exoj4"]
+[ext_resource type="Texture2D" uid="uid://dinljvkxhuy7" path="res://assets/healthBodies/footOutline.png" id="10_0jias"]
+[ext_resource type="Texture2D" uid="uid://d3ycq64g05ti6" path="res://assets/misc/aaasdasdas.png" id="11_kpf6i"]
+
+[node name="BodyUI" type="Node2D" unique_id=164993536]
+
+[node name="AbdomenOutline" type="Sprite2D" parent="." unique_id=1940859230]
+modulate = Color(1, 1, 1, 0.37254903)
+position = Vector2(0, -30.5)
+texture = ExtResource("1_ta7xt")
+
+[node name="Headoutline" type="Sprite2D" parent="." unique_id=1522101921]
+modulate = Color(1, 1, 1, 0.37254903)
+position = Vector2(0, -99.5)
+texture = ExtResource("3_ks46l")
+
+[node name="ThoraxOutline" type="Sprite2D" parent="." unique_id=240032025]
+modulate = Color(1, 1, 1, 0.37254903)
+position = Vector2(0, -61.5)
+texture = ExtResource("4_ckmet")
+
+[node name="Ref" type="Sprite2D" parent="." unique_id=67655896]
+visible = false
+position = Vector2(555, -74)
+texture = ExtResource("5_awb1p")
+
+[node name="LimbsR" type="Node2D" parent="." unique_id=1660479491]
+
+[node name="Node2D" type="Node2D" parent="LimbsR" unique_id=2039164564]
+position = Vector2(0, -66)
+
+[node name="LArmOutline" type="Sprite2D" parent="LimbsR/Node2D" unique_id=268228331]
+modulate = Color(1, 1, 1, 0.37254903)
+position = Vector2(-30.5, -0.5)
+texture = ExtResource("2_qhtiu")
+
+[node name="LForearmOutline" type="Sprite2D" parent="LimbsR/Node2D" unique_id=827562556]
+modulate = Color(1, 1, 1, 0.37254903)
+position = Vector2(-64.5, 2.5)
+texture = ExtResource("6_qhtiu")
+
+[node name="LHandOutline" type="Sprite2D" parent="LimbsR/Node2D" unique_id=730498627]
+modulate = Color(1, 1, 1, 0.37254903)
+position = Vector2(-94.5, 2.5)
+texture = ExtResource("7_bu1l1")
+
+[node name="LThighOutline" type="Sprite2D" parent="LimbsR" unique_id=130893501]
+modulate = Color(1, 1, 1, 0.37254903)
+position = Vector2(-15, 1)
+texture = ExtResource("8_kpf6i")
+
+[node name="LCrusOutline" type="Sprite2D" parent="LimbsR" unique_id=500965931]
+modulate = Color(1, 1, 1, 0.37254903)
+position = Vector2(-14, 30)
+texture = ExtResource("9_exoj4")
+
+[node name="LFootOutline" type="Sprite2D" parent="LimbsR" unique_id=556079202]
+modulate = Color(1, 1, 1, 0.37254903)
+position = Vector2(-15, 54)
+texture = ExtResource("10_0jias")
+
+[node name="LimbsR2" type="Node2D" parent="." unique_id=745306724]
+scale = Vector2(-1, 1)
+
+[node name="Node2D" type="Node2D" parent="LimbsR2" unique_id=73416527]
+position = Vector2(0, -66)
+
+[node name="LArmOutline" type="Sprite2D" parent="LimbsR2/Node2D" unique_id=783876290]
+modulate = Color(1, 1, 1, 0.37254903)
+position = Vector2(-30.5, -0.5)
+texture = ExtResource("2_qhtiu")
+
+[node name="LForearmOutline" type="Sprite2D" parent="LimbsR2/Node2D" unique_id=2035305762]
+modulate = Color(1, 1, 1, 0.37254903)
+position = Vector2(-64.5, 2.5)
+texture = ExtResource("6_qhtiu")
+
+[node name="LHandOutline" type="Sprite2D" parent="LimbsR2/Node2D" unique_id=419448418]
+modulate = Color(1, 1, 1, 0.37254903)
+position = Vector2(-94.5, 2.5)
+texture = ExtResource("7_bu1l1")
+
+[node name="LThighOutline" type="Sprite2D" parent="LimbsR2" unique_id=1935382695]
+modulate = Color(1, 1, 1, 0.37254903)
+position = Vector2(-15, 1)
+texture = ExtResource("8_kpf6i")
+
+[node name="LCrusOutline" type="Sprite2D" parent="LimbsR2" unique_id=170950010]
+modulate = Color(1, 1, 1, 0.37254903)
+position = Vector2(-14, 30)
+texture = ExtResource("9_exoj4")
+
+[node name="LFootOutline" type="Sprite2D" parent="LimbsR2" unique_id=1244782392]
+modulate = Color(1, 1, 1, 0.37254903)
+position = Vector2(-15, 54)
+texture = ExtResource("10_0jias")
+
+[node name="Outlines" type="Node2D" parent="." unique_id=286296201]
+
+[node name="stat" type="RichTextLabel" parent="." unique_id=1604861010]
+offset_left = -117.0
+offset_top = -161.0
+offset_right = 117.0
+offset_bottom = -109.0
+size_flags_horizontal = 6
+theme_override_font_sizes/normal_font_size = 15
+bbcode_enabled = true
+text = "HEALTH-CHIP V0.4.0 PROTOTYPE"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Aaasdasdas" type="Sprite2D" parent="." unique_id=1319654744]
+position = Vector2(-0.99999815, -35)
+rotation = 0.69376767
+scale = Vector2(0.7430185, 0.7430185)
+texture = ExtResource("11_kpf6i")

@@ -16,7 +16,8 @@
 		"TERMINAL_HUNGRY_TITLE": "Enable hunger",
 		"TERMINAL_YAPPING_TITLE": "[wave][color=red]Early[/color][/wave] Enable conversations between characters.",
 		"TERMINAL_SLEEPY_TITLE": "Enable sleep cycles",
-		"TERMINAL_CUSTOM_DIALOGUE_BTN_TEXT": "Create custom dialogue set for character",
+		"TERMINAL_CUSTOM_DIALOGUE_BTN_TEXT": "Create custom dialoguefor character",
+		"TERMINAL_EDIT_CUSTOM_DIALOGUE_BTN_TEXT": "Edit custom dialogue for character",
 		"TERMINAL_SILENCE_TITLE": "Disable ALL speech",
 		"TERMINAL_SILENCE_SOFT_TITLE": "Disable passive speech",
 		"TERMINAL_MIN_DIALOGUE_TITLE": "Minimum time between passive dialouge",
@@ -76,9 +77,9 @@
 		"VERSION_DIALOG_TITLE": "New version available!",
 		"WAYLAND_DIALOG_MESSAGE": "DeskSaw could not enable its XWayland input-region workaround. Click-through interaction may not work correctly. Make sure DeskSaw is running through X11/XWayland with the XShape extension available, or use an X11 session.",
 		"WAYLAND_DIALOG_TITLE": "Alert!",
-		"STATS_MOOD_TEXT": "mood",
-		"STATS_HUNGER_TEXT": "hunger",
-		"STATS_SLEEP_TEXT": "sleep",
-		"STATS_FRIENDLINESS_TEXT": "friendliness"
+		"STATS_MOOD_TEXT": "Mood",
+		"STATS_HUNGER_TEXT": "Hunger",
+		"STATS_SLEEP_TEXT": "Tiredness",
+		"STATS_FRIENDLINESS_TEXT": "Friendliness"
 	}
 }

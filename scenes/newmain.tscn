@@ -82,6 +82,7 @@ offset_bottom = 349.0
 visible = false
 
 [node name="PopUpWindowPanel" parent="." unique_id=1645020319 instance=ExtResource("6_rpihv")]
+visible = false
 offset_left = 192.0
 offset_top = 724.0
 offset_right = 442.0

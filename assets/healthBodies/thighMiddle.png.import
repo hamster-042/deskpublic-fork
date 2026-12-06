@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvqa7wm65ye62"
-path="res://.godot/imported/armOutline.png-6c74a73bad4b637a3d1f8444dc281219.ctex"
+uid="uid://bwsjimvd26x58"
+path="res://.godot/imported/thighMiddle.png-91c10c795de9c07488b4f0856e3ff98e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/lttle expie/armOutline.png"
-dest_files=["res://.godot/imported/armOutline.png-6c74a73bad4b637a3d1f8444dc281219.ctex"]
+source_file="res://assets/healthBodies/thighMiddle.png"
+dest_files=["res://.godot/imported/thighMiddle.png-91c10c795de9c07488b4f0856e3ff98e.ctex"]
 
 [params]
 

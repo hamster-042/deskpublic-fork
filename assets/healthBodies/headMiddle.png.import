@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://pldpp7fmgwpn"
-path="res://.godot/imported/thoraxOutline.png-cdb69b30927afb9f0653235a26e0dade.ctex"
+uid="uid://vvfqh3bxapve"
+path="res://.godot/imported/headMiddle.png-5f8792fe49365c254c49b5d8137a9491.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/lttle expie/thoraxOutline.png"
-dest_files=["res://.godot/imported/thoraxOutline.png-cdb69b30927afb9f0653235a26e0dade.ctex"]
+source_file="res://assets/healthBodies/headMiddle.png"
+dest_files=["res://.godot/imported/headMiddle.png-5f8792fe49365c254c49b5d8137a9491.ctex"]
 
 [params]
 

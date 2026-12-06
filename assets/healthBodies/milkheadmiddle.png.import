@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c14h8nfkmo5f1"
-path="res://.godot/imported/armMiddle.png-cb79ff06fd2f669b3a5246543803a0ed.ctex"
+uid="uid://xbofcyq3tv47"
+path="res://.godot/imported/milkheadmiddle.png-4e772ece8389419ba0fe40dba73f9f17.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/lttle expie/armMiddle.png"
-dest_files=["res://.godot/imported/armMiddle.png-cb79ff06fd2f669b3a5246543803a0ed.ctex"]
+source_file="res://assets/healthBodies/milkheadmiddle.png"
+dest_files=["res://.godot/imported/milkheadmiddle.png-4e772ece8389419ba0fe40dba73f9f17.ctex"]
 
 [params]
 

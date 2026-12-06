@@ -4,6 +4,8 @@ extends Node2D
 @onready var parent: Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	#self.scale.x *= 4
+	#self.scale.y *= 4
 	pass # Replace with function body.
 
 
@@ -11,9 +13,11 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if parent:
 		global_position = lerp(global_position, parent.global_position, .5)
+	
 
 	pass
-
+func selfDestruct() -> void:
+	self.queue_free()
 
 func changeFont(path) -> void:
 	#if the passed path is a font, change it tothat
