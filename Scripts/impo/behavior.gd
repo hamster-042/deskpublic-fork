@@ -148,8 +148,6 @@ func _ready() -> void:
 	_initalSpawn()
 
 func deleteExpie() -> void:
-
-	
 	pass
 
 func _initalSpawn() -> void:
@@ -556,9 +554,9 @@ func petLimb(limb: RigidBody2D) -> void:
 			dialogueSys.send()
 		petO15Flag = true
 	else:
-		currentEmotion = emotionz.happy
-		faceSys.setEmotion("happy")
 	"""
+	currentEmotion = emotionz.happy
+	faceSys.setEmotion("happy")
 
 	#we can't tween the actual rigid body, its position doesn't update while tweening
 	var sprite := limb.get_node_or_null("Sprite2D") as CanvasItem

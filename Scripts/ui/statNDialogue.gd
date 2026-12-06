@@ -5,6 +5,7 @@ extends Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#self.scale.x *= 4
+	GlobalVariable.killStat.connect(selfDestruct)
 	#self.scale.y *= 4
 	pass # Replace with function body.
 
@@ -13,11 +14,15 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if parent:
 		global_position = lerp(global_position, parent.global_position, .5)
-	
+
 
 	pass
-func selfDestruct() -> void:
-	self.queue_free()
+func selfDestruct(t: String) -> void:
+	if (parent.get_parent().get_parent().get_parent().name == t):
+		#print("hi")
+		self.queue_free()
+
+
 
 func changeFont(path) -> void:
 	#if the passed path is a font, change it tothat

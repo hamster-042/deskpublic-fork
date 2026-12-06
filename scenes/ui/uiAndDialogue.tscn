@@ -19,17 +19,17 @@ texture = ExtResource("2_o34s3")
 script = ExtResource("3_qwnfu")
 
 [node name="statMenu" parent="." unique_id=101072280 instance=ExtResource("4_ytewm")]
-offset_left = -136.00064
-offset_top = -165.00513
-offset_right = 135.54199
-offset_bottom = -7.6443787
+offset_left = -136.00026
+offset_top = -197.0058
+offset_right = 135.54237
+offset_bottom = -39.64505
 
 [node name="Text" type="RichTextLabel" parent="." unique_id=1407993971]
 texture_filter = 1
-offset_left = -419.1341
-offset_top = -8.250923
-offset_right = 419.0797
-offset_bottom = 17.749077
+offset_left = -419.13376
+offset_top = -40.251606
+offset_right = 419.08005
+offset_bottom = -14.251606
 mouse_filter = 2
 theme = ExtResource("1_1pw0m")
 theme_override_colors/default_color = Color(0.97141486, 0.76168233, 0, 1)

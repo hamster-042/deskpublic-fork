@@ -116,7 +116,7 @@ func clearObj(category: String = "object"):
 				print(child)
 				if gbData.data["saw"].has(child.get_meta("itemName")): # check if deleting a pet
 					gbData.removePet(child.get_meta("itemName"))
-
+					GlobalVariable.killStat.emit(child.name)
 
 				#await get_tree().create_timer(.005).timeout
 				child.queue_free()

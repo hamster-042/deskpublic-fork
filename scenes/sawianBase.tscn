@@ -2038,7 +2038,7 @@ _data = {
 }
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kv3oh"]
-friction = 0.08
+friction = 0.1
 absorbent = true
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xrsx0"]
@@ -2108,7 +2108,7 @@ metadata/Category = "entity"
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=250617225]
 libraries/ = SubResource("AnimationLibrary_rri6f")
 playback_auto_capture_transition_type = 4
-playback_auto_capture_ease_type = 2
+playback_auto_capture_ease_type = 1
 playback_default_blend_time = 0.4
 blend_times = [&"fall", &"fall", 0.3, &"fall", &"idleagain", 0.4, &"fall", &"jump", 0.3, &"fall", &"moveB", 0.4, &"fall", &"moveF", 0.4, &"idleagain", &"fall", 0.3, &"idleagain", &"idleagain", 0.3, &"idleagain", &"jump", 0.3, &"idleagain", &"laydown1", 1.6, &"idleagain", &"laydown2", 1.6, &"idleagain", &"moveB", 0.3, &"idleagain", &"moveF", 0.3, &"idleagain", &"sit1", 1.2, &"idleagain", &"sit2", 1.2, &"jump", &"fall", 0.4, &"jump", &"idleagain", 0.5, &"jump", &"jump", 0.3, &"jump", &"moveB", 0.4, &"jump", &"moveF", 0.4, &"laydown1", &"idleagain", 2.0, &"laydown1", &"laydown2", 1.2, &"laydown1", &"sit1", 1.8, &"laydown1", &"sit2", 1.8, &"laydown2", &"idleagain", 2.0, &"laydown2", &"laydown1", 1.2, &"laydown2", &"sit1", 1.8, &"laydown2", &"sit2", 1.8, &"moveB", &"fall", 0.3, &"moveB", &"idleagain", 0.4, &"moveB", &"jump", 0.3, &"moveB", &"moveB", 0.3, &"moveB", &"moveF", 0.3, &"moveF", &"fall", 0.3, &"moveF", &"idleagain", 0.4, &"moveF", &"jump", 0.3, &"moveF", &"moveB", 0.3, &"moveF", &"moveF", 0.3, &"sit1", &"idleagain", 1.4, &"sit1", &"laydown1", 1.8, &"sit1", &"laydown2", 1.8, &"sit1", &"sit2", 1.2, &"sit2", &"idleagain", 1.4, &"sit2", &"laydown1", 1.8, &"sit2", &"laydown2", 1.8, &"sit2", &"sit1", 1.2]
 script = ExtResource("1_lxv65")
@@ -2288,8 +2288,8 @@ script = ExtResource("13_re48v")
 metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
 
 [node name="BThigh" type="RigidBody2D" parent="RigidBodies" unique_id=2126889720]
-position = Vector2(5.0288343, -64.55745)
-rotation = -0.065437116
+position = Vector2(5.0288353, -64.55745)
+rotation = -0.065437175
 scale = Vector2(0.99998796, 0.99998796)
 collision_layer = 8
 mass = 0.5
@@ -2312,9 +2312,9 @@ rotation = -0.1972222
 shape = SubResource("CapsuleShape2D_xrsx0")
 
 [node name="BFoot" type="RigidBody2D" parent="RigidBodies" unique_id=638804334]
-position = Vector2(-12.956741, -27.509396)
-rotation = 0.49141034
-scale = Vector2(0.9999799, 0.9999799)
+position = Vector2(-12.956743, -27.5094)
+rotation = 0.49141055
+scale = Vector2(0.99997985, 0.99997985)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2336,9 +2336,9 @@ rotation = -0.42937642
 shape = SubResource("CapsuleShape2D_5ljcd")
 
 [node name="BCrus" type="RigidBody2D" parent="RigidBodies" unique_id=823988093]
-position = Vector2(-9.439512, -43.87419)
-rotation = 0.050563578
-scale = Vector2(0.9999799, 0.9999799)
+position = Vector2(-9.43951, -43.874195)
+rotation = 0.050563812
+scale = Vector2(0.99997985, 0.99997985)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
