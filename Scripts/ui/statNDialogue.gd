@@ -20,11 +20,13 @@ func _process(delta: float) -> void:
 func selfDestruct(t: String) -> void:
 	if (parent.get_parent().get_parent().get_parent().name == t):
 		#print("hi")
+		print(t)
+		print(parent.get_parent().get_parent().get_parent().name)
 		self.queue_free()
-
 
 
 func changeFont(path) -> void:
 	#if the passed path is a font, change it tothat
 	#text.add_theme_font_override()
 	pass
+

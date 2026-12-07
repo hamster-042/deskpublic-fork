@@ -11,9 +11,9 @@ extends Node
 
 
 """
-You are absolutely correct! We are about to shit 💩💩💩💩 ourselves!
+You are absolutely correct!
 
-Let' s vibe to the moon  🌚🌚🌚🌚🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀
+Let's get this show on the road!🚀
 
 """
 
@@ -287,7 +287,7 @@ func randomRest() -> void:
 
 
 func checkIfBored() -> bool:
-	return uninterestedTime > 30.0
+	return uninterestedTime > 50.0
 
 func switch_hitbox(state: int):
 	normal.disabled = (state != 1)

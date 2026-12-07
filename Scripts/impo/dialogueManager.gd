@@ -117,4 +117,3 @@ func is_dialogue_playing() -> bool:
 
 func is_dialogue_visible() -> bool:
 	return isTyping or richtextlabel.visible_characters > 0
-

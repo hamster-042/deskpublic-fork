@@ -195,29 +195,29 @@ func _isMouseOver() -> void:
 func _validateHoverState() -> void:
 	if _hovered_bodies.is_empty():
 		return
-
 	var space_state := rigid_bodies_container.get_world_2d().direct_space_state
 	var query := PhysicsPointQueryParameters2D.new()
 	query.position = rigid_bodies_container.get_global_mouse_position()
 	query.collide_with_bodies = true
 	query.collide_with_areas = false
-
 	var results := space_state.intersect_point(query)
-
 	#store every detected collider in an array
 	var current_colliders: Array = []
 	for res in results:
 		current_colliders.append(res["collider"])
-
 	#loop backwards through the array and delete delements if need be
 	for i in range(_hovered_bodies.size() - 1, -1, -1):
-		var body: RigidBody2D = _hovered_bodies[i]
-			
+		var raw_body = _hovered_bodies[i]
 		#if the expie somehow disappeared, or we are actually not hovering
 		#over a limb anymore, forcefully exit
-		if not is_instance_valid(body) or not current_colliders.has(body):
+		if not is_instance_valid(raw_body):
+			_hovered_bodies.remove_at(i)
+			continue
+		var body: RigidBody2D = raw_body
+		if not current_colliders.has(body):
 			_on_body_part_exited(body)
 
+			
 func _on_body_part_entered(body: RigidBody2D) -> void:
 	if _hovered_bodies.has(body):
 		return

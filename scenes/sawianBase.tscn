@@ -2288,8 +2288,8 @@ script = ExtResource("13_re48v")
 metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
 
 [node name="BThigh" type="RigidBody2D" parent="RigidBodies" unique_id=2126889720]
-position = Vector2(5.0288353, -64.55745)
-rotation = -0.065437175
+position = Vector2(5.0288343, -64.55745)
+rotation = -0.065437116
 scale = Vector2(0.99998796, 0.99998796)
 collision_layer = 8
 mass = 0.5
@@ -2312,9 +2312,9 @@ rotation = -0.1972222
 shape = SubResource("CapsuleShape2D_xrsx0")
 
 [node name="BFoot" type="RigidBody2D" parent="RigidBodies" unique_id=638804334]
-position = Vector2(-12.956743, -27.5094)
-rotation = 0.49141055
-scale = Vector2(0.99997985, 0.99997985)
+position = Vector2(-12.956741, -27.509396)
+rotation = 0.49141034
+scale = Vector2(0.9999799, 0.9999799)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2336,9 +2336,9 @@ rotation = -0.42937642
 shape = SubResource("CapsuleShape2D_5ljcd")
 
 [node name="BCrus" type="RigidBody2D" parent="RigidBodies" unique_id=823988093]
-position = Vector2(-9.43951, -43.874195)
-rotation = 0.050563812
-scale = Vector2(0.99997985, 0.99997985)
+position = Vector2(-9.439512, -43.87419)
+rotation = 0.050563578
+scale = Vector2(0.9999799, 0.9999799)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -3120,7 +3120,7 @@ defheadnose = NodePath("../../RigidBodies/skeleton/Skeleton2D/defaultheadpos")
 ragdollspeed = 900.0
 pinNode = NodePath("../../RigidBodies/PinJoints")
 livePhysicsStrength = 1.6
-getupDuration = 0.44999999999999996
+getupDuration = 0.7999999999999999
 
 [node name="faceHandler" type="Node" parent="behavior" unique_id=1808963628 node_paths=PackedStringArray("eyeNode", "headNode", "loadedspritesData", "dialogue", "backtoggle")]
 script = ExtResource("20_l2ler")

@@ -19,6 +19,7 @@ texture = ExtResource("2_o34s3")
 script = ExtResource("3_qwnfu")
 
 [node name="statMenu" parent="." unique_id=101072280 instance=ExtResource("4_ytewm")]
+visible = false
 offset_left = -136.00026
 offset_top = -197.0058
 offset_right = 135.54237

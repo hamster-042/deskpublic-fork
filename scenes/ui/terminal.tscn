@@ -22,7 +22,7 @@
 [ext_resource type="Script" uid="uid://8lhbbrprbbpc" path="res://Scripts/ui/terminal/itemsView.gd" id="15_0e1f5"]
 [ext_resource type="PackedScene" uid="uid://ci0xelx1tte0f" path="res://scenes/ui/widgets/wgItem.tscn" id="15_r80vr"]
 [ext_resource type="Texture2D" uid="uid://btgnk8vpemq7w" path="res://assets/objectSpr/Site-logo.png" id="17_1d1gl"]
-[ext_resource type="Texture2D" uid="uid://hdmwpweu6cqv" path="res://assets/misc/newlogo.png" id="17_qxisp"]
+[ext_resource type="Texture2D" uid="uid://hdmwpweu6cqv" path="res://assets/objectSpr/newlogo.png" id="17_qxisp"]
 [ext_resource type="Texture2D" uid="uid://dt85xunyle8kl" path="res://assets/misc/Icon.png" id="18_1d1gl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4tatb"]
@@ -73,7 +73,7 @@ border_color = Color(0.37254903, 0.37254903, 0.37254903, 1)
 
 [node name="ConsoleWindowPanel" type="Panel" unique_id=2084845338 node_paths=PackedStringArray("windowControl", "submenuButton", "submenuPanels")]
 offset_right = 580.0
-offset_bottom = 320.0
+offset_bottom = 596.0
 theme = ExtResource("1_qw8t2")
 script = ExtResource("1_28y5k")
 windowControl = NodePath("WindowController")
@@ -176,7 +176,6 @@ script = ExtResource("3_scr57")
 metadata/_edit_use_anchors_ = true
 
 [node name="SettingsView" type="Panel" parent="MarginContainer/ViewportPanel" unique_id=1702886988 node_paths=PackedStringArray("TabButtons", "TabPanels")]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -269,6 +268,7 @@ grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="BehaviorPanel" type="Panel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer" unique_id=1184851105]
+visible = false
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_8hy2h")
 
@@ -403,7 +403,6 @@ key = "eatingSoundEnabled"
 flipValue = true
 
 [node name="GeneralPanel" type="Panel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer" unique_id=1035660472]
-visible = false
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_8hy2h")
 script = ExtResource("11_uyiol")
@@ -493,6 +492,11 @@ defaultValue = true
 layout_mode = 2
 label = "TERMINAL_NO_PERS_POPUP_TITLE"
 key = "noPersPopup"
+
+[node name="SimplePanel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/GeneralPanel/ScrollContainer/VBoxContainer" unique_id=664569550 instance=ExtResource("5_hils5")]
+layout_mode = 2
+label = "TERMINAL_SIMPLE_PANEL_TITLE"
+key = "simplePanels"
 
 [node name="FontSize" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/GeneralPanel/ScrollContainer/VBoxContainer" unique_id=1753755982 instance=ExtResource("9_r80vr")]
 layout_mode = 2
@@ -607,6 +611,7 @@ label = "TERMINAL_USE_VULKAN_LABEL"
 key = "useVulkan"
 
 [node name="SkinsView" type="Panel" parent="MarginContainer/ViewportPanel" unique_id=1098396453 node_paths=PackedStringArray("defaultSkinButton", "spawnButton", "addDialogue", "openFolderButton", "refreshButton", "openDBButton", "expieDisplayWidget", "skinsButtonList", "skinNameLabel")]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

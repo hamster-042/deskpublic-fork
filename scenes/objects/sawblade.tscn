@@ -19,6 +19,18 @@ shader_parameter/square_border = true
 shader_parameter/offset = Vector2(0, 0)
 shader_parameter/max_or_add = false
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wwl8o"]
+shader = ExtResource("1_u1oa1")
+shader_parameter/thickness = 0.0
+shader_parameter/ring_count = 4
+shader_parameter/ring_offset = 0.0
+shader_parameter/outline_color = Color(0, 0, 0.22745098, 1)
+shader_parameter/border_clipping_fix = true
+shader_parameter/aspect_ratio = 1.0
+shader_parameter/square_border = true
+shader_parameter/offset = Vector2(0, 0)
+shader_parameter/max_or_add = false
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_u148y"]
 radius = 131.52946
 
@@ -48,25 +60,25 @@ propertyTable = {
 "tasteIfConsumable": 0
 }
 
-[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1743756919]
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1686262448]
 script = ExtResource("3_wwl8o")
 
-[node name="Sprite" type="Sprite2D" parent="RigidBody2D" unique_id=673930975]
+[node name="Sprite" type="Sprite2D" parent="RigidBody2D" unique_id=1567028969]
 texture_filter = 1
-material = SubResource("ShaderMaterial_xu5n6")
+material = SubResource("ShaderMaterial_wwl8o")
 position = Vector2(1.8320293, -0.16797066)
 scale = Vector2(5.430664, 5.430664)
 texture = ExtResource("5_wwl8o")
 
-[node name="Collision" type="CollisionShape2D" parent="RigidBody2D" unique_id=123731701]
+[node name="Collision" type="CollisionShape2D" parent="RigidBody2D" unique_id=1608121927]
 scale = Vector2(0.5, 0.5)
 shape = SubResource("CircleShape2D_u148y")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="RigidBody2D" unique_id=777426560]
+[node name="StaticBody2D" type="StaticBody2D" parent="RigidBody2D" unique_id=748724412]
 scale = Vector2(0.5, 0.5)
 metadata/object = false
 
-[node name="RapierPinJoint2D" type="PinJoint2D" parent="RigidBody2D/StaticBody2D" unique_id=1887788781]
+[node name="RapierPinJoint2D" type="PinJoint2D" parent="RigidBody2D/StaticBody2D" unique_id=1955339564]
 node_a = NodePath("..")
 node_b = NodePath("../..")
 motor_enabled = true
@@ -74,8 +86,8 @@ motor_target_velocity = 69.81317
 script = ExtResource("5_hwpld")
 metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
 
-[node name="Detector" type="Area2D" parent="RigidBody2D" unique_id=1866926148]
+[node name="Detector" type="Area2D" parent="RigidBody2D" unique_id=1744262923]
 scale = Vector2(0.5, 0.5)
 
-[node name="Yeah" type="CollisionShape2D" parent="RigidBody2D/Detector" unique_id=273356045]
+[node name="Yeah" type="CollisionShape2D" parent="RigidBody2D/Detector" unique_id=90646060]
 shape = SubResource("RectangleShape2D_yourn")

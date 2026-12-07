@@ -471,7 +471,7 @@ func passivetalk() -> void:
 func wandering() -> void:
 	while get_tree():
 		if wander:
-			var restChance = randi_range(1, 2)
+			var restChance = randi_range(1, 5)
 			await get_tree().create_timer(1).timeout
 			if restChance == 1: moveSys.initswithc(moveSys.states.resting)
 

@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://cqhxofqiw2aey"]
+
+[ext_resource type="Script" uid="uid://7kjhjo8bqe82" path="res://Scripts/individiualObjecs/sawian_shredder.gd" id="1_7hocq"]
+[ext_resource type="Shader" uid="uid://b1x03c3wn85hg" path="res://assets/shaders/outline.gdshader" id="1_uo45s"]
+[ext_resource type="Texture2D" uid="uid://bgg4wffc1yie8" path="res://assets/objectSpr/expieShredder.png" id="2_uo45s"]
+[ext_resource type="Script" uid="uid://cbm2skouhq87k" path="res://Scripts/impo/dragObj.gd" id="3_7hocq"]
+[ext_resource type="Script" uid="uid://byi06muelj7dr" path="res://Scripts/nimpo/properties.gd" id="4_0void"]
+[ext_resource type="FontFile" uid="uid://bh21v7uuhl7i4" path="res://assets/fonts/Retro.Gaming.Extended.ttf" id="5_sc86d"]
+[ext_resource type="PackedScene" uid="uid://dmv0wdlhu85c4" path="res://scenes/objects/static_body_2d.tscn" id="7_0void"]
+[ext_resource type="Shader" uid="uid://de2e1cyd8inbm" path="res://assets/shaders/pixelp.gdshader" id="7_jskcf"]
+[ext_resource type="Texture2D" uid="uid://baups1vmb5573" path="res://assets/wallblood.png" id="9_ker6t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0vd41"]
+size = Vector2(19, 82)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sc86d"]
+size = Vector2(316, 256)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xu5n6"]
+shader = ExtResource("1_uo45s")
+shader_parameter/thickness = 0.0
+shader_parameter/ring_count = 4
+shader_parameter/ring_offset = 0.0
+shader_parameter/outline_color = Color(0, 0, 0.22745098, 1)
+shader_parameter/border_clipping_fix = true
+shader_parameter/aspect_ratio = 1.0
+shader_parameter/square_border = true
+shader_parameter/offset = Vector2(0, 0)
+shader_parameter/max_or_add = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ker6t"]
+shader = ExtResource("7_jskcf")
+shader_parameter/pixelation = 0.0010000000475
+shader_parameter/opacity = 1.0
+
+[node name="Body" type="RigidBody2D" unique_id=371602465 node_paths=PackedStringArray("text", "spawnPoint", "particle")]
+mass = 100220.0
+script = ExtResource("1_7hocq")
+text = NodePath("Node2D/RichTextLabel")
+spawnPoint = NodePath("Node2D2")
+particle = NodePath("Blood")
+metadata/Category = "object"
+
+[node name="Blood" type="CPUParticles2D" parent="." unique_id=1133564975]
+position = Vector2(82, -53)
+emitting = false
+amount = 40
+texture = ExtResource("9_ker6t")
+one_shot = true
+explosiveness = 0.15
+randomness = 0.31
+fixed_fps = 24
+initial_velocity_min = 284.85
+initial_velocity_max = 318.18
+angular_velocity_min = -253.09
+angular_velocity_max = 462.55
+scale_amount_min = 0.0
+scale_amount_max = 7.06
+
+[node name="ShredDetector" type="Area2D" parent="." unique_id=1688927773]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShredDetector" unique_id=248826329]
+position = Vector2(12.5, -79)
+shape = SubResource("RectangleShape2D_0vd41")
+
+[node name="Detector" type="Area2D" parent="." unique_id=1866926148]
+scale = Vector2(0.5, 0.5)
+
+[node name="Yeah" type="CollisionShape2D" parent="Detector" unique_id=273356045]
+visible = false
+position = Vector2(-2, -126)
+shape = SubResource("RectangleShape2D_sc86d")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=673930975]
+modulate = Color(1, 1, 1, 0.4117647)
+self_modulate = Color(1, 1, 1, 0.14509805)
+material = SubResource("ShaderMaterial_xu5n6")
+position = Vector2(0, -72)
+scale = Vector2(4, 4)
+texture = ExtResource("2_uo45s")
+
+[node name="draggable" type="Node" parent="." unique_id=786882799 node_paths=PackedStringArray("sprite")]
+script = ExtResource("3_7hocq")
+sprite = NodePath("../Sprite")
+metadata/_custom_type_script = "uid://cbm2skouhq87k"
+
+[node name="properties" type="Node" parent="." unique_id=245174881]
+script = ExtResource("4_0void")
+propertyTable = {
+"consumable": false,
+"danger": 0,
+"interest": 2,
+"object": true,
+"replenishIfConsumable": 0.0
+}
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=15280787]
+polygon = PackedVector2Array(-56, -32, -56, 0, -32, 0, -32, -32, 40, -32, 40, 0, 64, 0, 64, -32, 72, -32, 72, -40, -56, -40)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="." unique_id=1544513715]
+polygon = PackedVector2Array(-60, -124, 72, -124, 71, -78, 62, -76, 63, -76, 2, -72, -52, -97, -60, -96)
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1857680751]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Node2D" unique_id=1765705012]
+offset_left = -44.0
+offset_top = -108.0
+offset_right = 56.0
+offset_bottom = -86.0
+theme_override_colors/default_color = Color(1, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_sc86d")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "INSERT SAWIAN"
+
+[node name="ColorRect" type="ColorRect" parent="Node2D" unique_id=972918635]
+material = SubResource("ShaderMaterial_ker6t")
+custom_minimum_size = Vector2(14.19, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -45.0
+offset_top = -110.0
+offset_right = 56.0
+offset_bottom = -87.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StaticBody2D" parent="." unique_id=43641562 instance=ExtResource("7_0void")]
+position = Vector2(-44, -40.000004)
+rotation = 1.5455962
+
+[node name="StaticBody2D2" parent="." unique_id=1244058928 instance=ExtResource("7_0void")]
+position = Vector2(0, -40)
+rotation = 1.5455962
+
+[node name="StaticBody2D3" parent="." unique_id=551173639 instance=ExtResource("7_0void")]
+position = Vector2(-24, -40)
+
+[node name="StaticBody2D4" parent="." unique_id=1757837562 instance=ExtResource("7_0void")]
+position = Vector2(20, -40)
+
+[node name="StaticBody2D5" parent="." unique_id=1364196813 instance=ExtResource("7_0void")]
+position = Vector2(40, -40)
+rotation = 1.5455962
+
+[node name="StaticBody2D6" parent="." unique_id=1544468600 instance=ExtResource("7_0void")]
+position = Vector2(60, -40)
+
+[node name="Node2D2" type="Node2D" parent="." unique_id=844554928]
+position = Vector2(51, -53)
+
+[connection signal="body_entered" from="ShredDetector" to="." method="_bodyEnter"]
