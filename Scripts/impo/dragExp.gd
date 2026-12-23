@@ -51,8 +51,9 @@ func _process(_delta: float) -> void:
 		#hey whoever chose to hardcode this path fuck you
 		#there is a none zero chance that it was me and i dont remember but who gaf
 	if windowNode.window:
-
+		#pass
 		windowNode.window.visible = not _hovered_bodies.is_empty() and Input.is_action_pressed("ctrl")
+	
 	if _use_x11_input_regions:
 		_update_x11_input_regions()
 

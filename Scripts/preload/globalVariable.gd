@@ -94,6 +94,13 @@ func getUIElement(nodename: String) -> Node:
 func getAllOfType(type: String):
 	return find_children("*", type, true, false)
 
+func isThisAnExpie(object:Node) -> bool:
+	if object.get_tree().get_parent().get_meta("expie"):
+		return true
+	else:
+		return false
+	pass
+
 #????????????????
 var userSkinPath = "user://skin/Body/"
 
@@ -115,13 +122,13 @@ func checkpositive(num):
 	return false
 
 
-func pickFolder():
+func pickFolder(filter: String = "*.JSON"):
 	var dialog = FileDialog.new()
 	dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 	dialog.access = FileDialog.ACCESS_FILESYSTEM
 	dialog.use_native_dialog = true
 
-	dialog.add_filter("*.json")
+	dialog.add_filter(filter)
 
 	add_child(dialog)
 	dialog.popup_file_dialog()

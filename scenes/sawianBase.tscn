@@ -2065,8 +2065,9 @@ height = 44.08022
 radius = 8.0
 height = 16.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bitre"]
-size = Vector2(52, 19.999687)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hhi1k"]
+radius = 16.99989
+height = 57.99993
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_k8iha"]
 radius = 12.0
@@ -2104,6 +2105,7 @@ height = 144.0
 metadata/_edit_vertical_guides_ = [-248.0]
 metadata/_edit_horizontal_guides_ = [-89.0, -119.0]
 metadata/Category = "entity"
+metadata/expie = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=250617225]
 libraries/ = SubResource("AnimationLibrary_rri6f")
@@ -2272,9 +2274,10 @@ scale = Vector2(4, 4)
 texture = ExtResource("2_8de8m")
 
 [node name="collision" type="CollisionShape2D" parent="RigidBodies/Tail" unique_id=540383227]
-position = Vector2(-25.999996, 1.9998398)
+position = Vector2(-35.000214, 1.9995965)
+rotation = -1.5707964
 scale = Vector2(0.99999994, 0.99999994)
-shape = SubResource("RectangleShape2D_bitre")
+shape = SubResource("CapsuleShape2D_hhi1k")
 
 [node name="LowTorso" type="RigidBody2D" parent="RigidBodies" unique_id=1867504842]
 position = Vector2(-2.1457672e-05, -87.99996)

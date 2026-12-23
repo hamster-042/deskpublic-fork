@@ -105,7 +105,7 @@ var petO15Flag = false
 
 #ricktate in seconds for updating status
 
-var tick: float = 5.0
+var tick: float = 3.5
 
 # statnuode
 var uiNode: Node
@@ -222,7 +222,7 @@ func sleep():
 
 			sleepHandler.tiredness -= randf_range(0.05, 0.15)
 
-			moodSys.mood += 0.025
+			moodSys.mood += 0.005
 
 			await get_tree().create_timer(tick / 7).timeout
 

@@ -17,13 +17,18 @@ func shred(sawian: Node) -> void:
 
 	GlobalVariable.killStat.emit(sawian.name)
 
-	
+	if sawian.get_node("Node2D").get_node("behavior"):
+		sawian.get_node("Node2D").get_node("behavior").queue_free()
+		
 	if gbData.data["saw"].has(sawian.get_meta("itemName")):
 		gbData.removePet(sawian.get_meta("itemName"))
 
 	sawian.queue_free()
-	#if sawian.get_node("Node2D").get_node("behavior"):
-		#sawian.get_node("Node2D").get_node("behavior").queue_free()
+	"""
+	
+	if sawian.get_node("Node2D").get_node("behavior"):
+		sawian.get_node("Node2D").get_node("behavior").queue_free()
+	"""
 	particle.emitting = true
 
 	AudioManager.play_sfx(load("res://assets/sounds/effects/Saw.ogg"))
